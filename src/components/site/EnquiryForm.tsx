@@ -56,7 +56,7 @@ export function EnquiryForm({ sourcePage, defaultProduct, heading = "Request a Q
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-md border border-border bg-background p-6 sm:p-8" noValidate={false}>
+    <form onSubmit={onSubmit} className="relative rounded-md border border-border bg-background p-6 sm:p-8">
       <h3 className="mb-6 text-2xl">{heading}</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map((f) => (

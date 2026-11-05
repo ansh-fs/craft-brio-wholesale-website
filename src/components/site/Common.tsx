@@ -54,7 +54,7 @@ export function Section({
 export function QuoteCta({ product }: { product?: string }) {
   return (
     <Button asChild variant="quote" size="lg">
-      <Link to="/contact" hash="enquiry" search={product ? { product } : undefined}>
+      <Link to="/contact" hash="enquiry" search={product ? { product } : {}}>
         Request a Quote
       </Link>
     </Button>

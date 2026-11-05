@@ -24,7 +24,7 @@ const str = (v: unknown) => {
 
 // Maps a spreadsheet row (any header casing) to a product row. Only name + category are required.
 export function mapSheetRow(raw: Record<string, unknown>): ImportRow {
-  const r: Record<string, unknown> = {};
+  const r: any = {};
   for (const [k, v] of Object.entries(raw)) r[norm(k)] = v;
   const name = str(r.name) ?? "";
   const category = str(r.category) ?? "";

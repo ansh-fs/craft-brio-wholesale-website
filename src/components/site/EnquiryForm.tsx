@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-type Props = { sourcePage: string; defaultProduct?: string; heading?: string };
+type Props = { sourcePage: string; defaultProduct?: string | undefined; heading?: string };
 
 const FIELDS = [
   { name: "name", label: "Name", required: true, max: 100, type: "text", auto: "name" },

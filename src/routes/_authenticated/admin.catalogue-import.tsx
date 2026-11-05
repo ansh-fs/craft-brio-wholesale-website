@@ -42,7 +42,7 @@ function ImportPage() {
     const f = e.target.files?.[0];
     if (!f) return;
     const wb = XLSX.read(await f.arrayBuffer());
-    const sheet = wb.Sheets[wb.SheetNames[0]];
+    const sheet = wb.Sheets[wb.SheetNames[0] ?? ""]!;
     const json = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "" });
     const mapped = json.map(mapSheetRow);
     const seen = new Set<string>();
@@ -56,7 +56,7 @@ function ImportPage() {
   async function commit() {
     setBusy(true);
     try {
-      const needed = new Set(valid.flatMap((r, ) => matched[rows.indexOf(r)]));
+      const needed = new Set(valid.flatMap((r) => matched[rows.indexOf(r)] ?? []));
       const uploaded = new Map<string, string>();
       let i = 0;
       for (const f of files) {
@@ -82,7 +82,7 @@ function ImportPage() {
         seo_description: r.seo_description,
         is_featured: r.is_featured,
         is_active: true,
-        image_urls: matched[rows.indexOf(r)].map((n) => uploaded.get(n)!).filter(Boolean),
+        image_urls: (matched[rows.indexOf(r)] ?? []).map((n) => uploaded.get(n)!).filter(Boolean),
       }));
       for (let s = 0; s < payload.length; s += 200) {
         const { error } = await supabase.from("products").upsert(payload.slice(s, s + 200), { onConflict: "slug" });
@@ -168,7 +168,7 @@ function ImportPage() {
                     <td className="p-2">{r.category}</td>
                     <td className="p-2 font-mono text-xs">{r.slug}</td>
                     <td className="p-2">{r.moq ?? ""}</td>
-                    <td className="p-2 text-xs">{matched[i].length ? matched[i].join(", ") : <span className="text-muted-foreground">none</span>}</td>
+                    <td className="p-2 text-xs">{matched[i]?.length ? matched[i]!.join(", ") : <span className="text-muted-foreground">none</span>}</td>
                     <td className={`p-2 ${r.error ? "text-destructive" : ""}`}>{r.error ?? "Ready"}</td>
                   </tr>
                 ))}

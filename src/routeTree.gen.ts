@@ -10,12 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BulkExportRouteImport } from './routes/bulk-export'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as ApiPublicSubmitEnquiryRouteImport } from './routes/api/public/submit-enquiry'
+import { Route as ProductsCategoryCategoryRouteImport } from './routes/products.category.$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BulkExportRoute = BulkExportRouteImport.update({
+  id: '/bulk-export',
+  path: '/bulk-export',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -23,40 +44,108 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSubmitEnquiryRoute = ApiPublicSubmitEnquiryRouteImport.update({
   id: '/api/public/submit-enquiry',
   path: '/api/public/submit-enquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsCategoryCategoryRoute =
+  ProductsCategoryCategoryRouteImport.update({
+    id: '/products/category/$category',
+    path: '/products/category/$category',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bulk-export': typeof BulkExportRoute
+  '/contact': typeof ContactRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/products/': typeof ProductsIndexRoute
   '/api/public/submit-enquiry': typeof ApiPublicSubmitEnquiryRoute
+  '/products/category/$category': typeof ProductsCategoryCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bulk-export': typeof BulkExportRoute
+  '/contact': typeof ContactRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/products': typeof ProductsIndexRoute
   '/api/public/submit-enquiry': typeof ApiPublicSubmitEnquiryRoute
+  '/products/category/$category': typeof ProductsCategoryCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bulk-export': typeof BulkExportRoute
+  '/contact': typeof ContactRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/products/$slug': typeof ProductsSlugRoute
+  '/products/': typeof ProductsIndexRoute
   '/api/public/submit-enquiry': typeof ApiPublicSubmitEnquiryRoute
+  '/products/category/$category': typeof ProductsCategoryCategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml' | '/api/public/submit-enquiry'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/bulk-export'
+    | '/contact'
+    | '/sitemap.xml'
+    | '/products/$slug'
+    | '/products/'
+    | '/api/public/submit-enquiry'
+    | '/products/category/$category'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml' | '/api/public/submit-enquiry'
-  id: '__root__' | '/' | '/sitemap.xml' | '/api/public/submit-enquiry'
+  to:
+    | '/'
+    | '/about'
+    | '/bulk-export'
+    | '/contact'
+    | '/sitemap.xml'
+    | '/products/$slug'
+    | '/products'
+    | '/api/public/submit-enquiry'
+    | '/products/category/$category'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/bulk-export'
+    | '/contact'
+    | '/sitemap.xml'
+    | '/products/$slug'
+    | '/products/'
+    | '/api/public/submit-enquiry'
+    | '/products/category/$category'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BulkExportRoute: typeof BulkExportRoute
+  ContactRoute: typeof ContactRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
   ApiPublicSubmitEnquiryRoute: typeof ApiPublicSubmitEnquiryRoute
+  ProductsCategoryCategoryRoute: typeof ProductsCategoryCategoryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +157,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk-export': {
+      id: '/bulk-export'
+      path: '/bulk-export'
+      fullPath: '/bulk-export'
+      preLoaderRoute: typeof BulkExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/': {
+      id: '/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/submit-enquiry': {
@@ -82,13 +206,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSubmitEnquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/category/$category': {
+      id: '/products/category/$category'
+      path: '/products/category/$category'
+      fullPath: '/products/category/$category'
+      preLoaderRoute: typeof ProductsCategoryCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BulkExportRoute: BulkExportRoute,
+  ContactRoute: ContactRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
   ApiPublicSubmitEnquiryRoute: ApiPublicSubmitEnquiryRoute,
+  ProductsCategoryCategoryRoute: ProductsCategoryCategoryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

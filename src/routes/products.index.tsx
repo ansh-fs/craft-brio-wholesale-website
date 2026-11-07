@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { listProducts } from "@/lib/products.functions";
 import { breadcrumbJsonLd, seo, slugify } from "@/lib/site";
-import { Breadcrumbs, ComingSoon, Section } from "@/components/site/Common";
+import { Breadcrumbs, Section } from "@/components/site/Common";
+import { ShowcaseCard } from "@/components/site/Showcase";
+import { ALL_SHOWCASE } from "@/lib/showcase";
 import { ProductCard } from "@/components/site/ProductCard";
 
 export const Route = createFileRoute("/products/")({
@@ -50,7 +52,14 @@ function ProductsPage() {
               ))}
             </ul>
           ) : (
-            <ComingSoon />
+            <>
+              <p className="mb-6 text-muted-foreground">A selection of our pieces. Tap any one to request a bulk quote.</p>
+              <ul className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3">
+                {ALL_SHOWCASE.map((item) => (
+                  <li key={item.name}><ShowcaseCard item={item} /></li>
+                ))}
+              </ul>
+            </>
           )}
         </div>
       </div>

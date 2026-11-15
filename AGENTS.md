@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the homepage photographic opening in `HomeHero` and its responsive overlays in the global theme; this isolates presentation changes from catalogue and enquiry logic.
+- Use `PageIntro` for inner-page photographic openings and global theme overlays; this keeps public-page presentation consistent without changing catalogue or enquiry behavior.

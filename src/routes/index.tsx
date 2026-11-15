@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { listProducts } from "@/lib/products.functions";
 import { SITE, sameAs, seo, slugify } from "@/lib/site";
-import { QuoteCta, Section } from "@/components/site/Common";
+import { Section } from "@/components/site/Common";
 import { ShowcaseCard } from "@/components/site/Showcase";
 import { ALL_SHOWCASE, COLLECTIONS, FINISH_SWATCHES, SHOWCASE } from "@/lib/showcase";
 import { ArrowRight, Factory, Layers, PackageCheck, Ruler } from "lucide-react";
 import { ProductCard } from "@/components/site/ProductCard";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { HomeHero } from "@/components/site/HomeHero";
 
 const TITLE = "Craft Brio | Metal & Wire Home Décor Wholesale, Moradabad";
 const DESC =
@@ -75,43 +76,7 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="overflow-hidden bg-surface-warm">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_1fr] md:py-20">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-background px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-brand">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Wholesale · Trade · Export
-            </p>
-            <h1 className="mt-6 text-4xl leading-[1.08] md:text-6xl">
-              Handcrafted metal décor,<br />
-              <em className="font-serif italic text-brand">made for your shelves.</em>
-            </h1>
-            <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              Wire baskets, mirror trays, brass lamps and vases from Moradabad, supplied in bulk by Craft Brio, a brand of KB Handicraft.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <QuoteCta />
-              <a
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center rounded-md border border-brand/30 bg-background px-6 text-sm font-medium text-brand hover:bg-brand hover:text-brand-foreground"
-              >
-                WhatsApp {SITE.phoneDisplay}
-              </a>
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              {SITE.materials.map((m) => (
-                <li key={m} className="flex items-center gap-2"><span className="h-px w-4 bg-gold" />{m}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <img src={SHOWCASE.basketLid.img} alt={SHOWCASE.basketLid.name} className="col-span-2 aspect-[16/10] w-full rounded-lg object-cover shadow-xl" />
-            <img src={SHOWCASE.lamp.img} alt={SHOWCASE.lamp.name} className="aspect-square w-full rounded-lg object-cover shadow-lg" />
-            <img src={SHOWCASE.filigree.img} alt={SHOWCASE.filigree.name} className="aspect-square w-full rounded-lg object-cover shadow-lg" />
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Strengths strip */}
       <section className="border-y border-border bg-background">

@@ -42,7 +42,7 @@ type Row = Database["public"]["Tables"]["products"]["Row"];
 async function resolveImages(rows: Row[]): Promise<PublicProduct[]> {
   const sb = publicClient();
   const paths = Array.from(
-    new Set(rows.flatMap((r) => r.image_urls ?? []).filter((u) => !/^https?:\/\//.test(u))),
+    new Set(rows.flatMap((r) => r.image_urls ?? []).filter((u) => !/^(https?:\/\/|\/)/.test(u))),
   );
   const map = new Map<string, string>();
   if (paths.length) {
@@ -63,7 +63,7 @@ async function resolveImages(rows: Row[]): Promise<PublicProduct[]> {
     seo_description: r.seo_description,
     is_featured: r.is_featured,
     images: (r.image_urls ?? [])
-      .map((u) => (/^https?:\/\//.test(u) ? u : map.get(u)))
+      .map((u) => (/^(https?:\/\/|\/)/.test(u) ? u : map.get(u)))
       .filter((u): u is string => !!u),
   }));
 }

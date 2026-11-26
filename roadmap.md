@@ -1,4 +1,5 @@
-# Site-wide visual update
-- [ ] Apply the approved photographic teal-and-gold direction across public pages.
-- [ ] Refine navigation, footer, product displays, and enquiry presentation.
-- [ ] Check page metadata and verify desktop/mobile buyer journeys.
+# Buyer enquiry and catalogue polish
+- [ ] Refine the homepage into a product-led wholesale enquiry funnel.
+- [ ] Keep weak or broken catalogue photos out of public product listings without deleting catalogue records.
+- [ ] Add product-specific WhatsApp and email contact actions using the details supplied by the owner.
+- [ ] Check responsive buyer journeys, page metadata, diagnostics, and deployment readiness; fix confirmed issues.

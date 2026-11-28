@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 import { PageIntro } from "@/components/site/PageIntro";
 import { SHOWCASE } from "@/lib/showcase";
-import { MapPin, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, MessageCircle, ArrowUpRight, Mail } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ product: z.string().max(200).optional() }),
@@ -36,10 +36,14 @@ function Contact() {
             <h2 className="mt-3 text-3xl">Craft Brio, Moradabad</h2>
             <p className="mt-6 flex gap-3 text-muted-foreground"><MapPin className="mt-1 h-5 w-5 shrink-0 text-gold" />{SITE.addressLine}</p>
             <p className="mt-5"><a href={`tel:${SITE.phoneE164}`} className="inline-flex items-center gap-3 text-brand"><Phone className="h-5 w-5 text-gold" />{SITE.phoneDisplay}</a></p>
+            <p className="mt-4"><a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-3 text-brand"><Mail className="h-5 w-5 text-gold" />{SITE.email}</a></p>
           </address>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild variant="default">
+            <Button asChild variant="quote">
               <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden /> WhatsApp us</a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={`mailto:${SITE.email}`}><Mail aria-hidden /> Email us</a>
             </Button>
             {SITE.googleReviewUrl && (
               <Button asChild variant="outline">

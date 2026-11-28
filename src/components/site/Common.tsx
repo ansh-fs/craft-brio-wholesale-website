@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronRight, PackageOpen } from "lucide-react";
+import { ArrowRight, ChevronRight, Mail, MessageCircle, PackageOpen } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { productEnquiryLinks } from "@/lib/site";
 
 export function Breadcrumbs({ items }: { items: Array<{ name: string; to?: string }> }) {
   return (
@@ -58,5 +59,27 @@ export function QuoteCta({ product }: { product?: string }) {
         Request a Quote <ArrowRight aria-hidden />
       </Link>
     </Button>
+  );
+}
+
+export function ProductContactActions({ product, compact = false }: { product: string; compact?: boolean }) {
+  const links = productEnquiryLinks(product);
+  return (
+    <div
+      role="group"
+      aria-label={`Enquire about ${product}`}
+      className={compact ? "flex flex-wrap gap-2" : "grid gap-3 sm:grid-cols-2"}
+    >
+      <Button asChild variant="quote" size={compact ? "sm" : "lg"} className={compact ? "px-3" : "w-full"}>
+        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`Ask about ${product} on WhatsApp`}>
+          <MessageCircle aria-hidden /> WhatsApp
+        </a>
+      </Button>
+      <Button asChild variant="outline" size={compact ? "sm" : "lg"} className={compact ? "px-3" : "w-full"}>
+        <a href={links.email} aria-label={`Email about ${product}`}>
+          <Mail aria-hidden /> Email
+        </a>
+      </Button>
+    </div>
   );
 }

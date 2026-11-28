@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { filterDisplayableProductImages, hasDisplayableProductImage } from "@/lib/product-quality";
 
 export type PublicProduct = {
   id: string;
@@ -62,7 +63,7 @@ async function resolveImages(rows: Row[]): Promise<PublicProduct[]> {
     seo_title: r.seo_title,
     seo_description: r.seo_description,
     is_featured: r.is_featured,
-    images: (r.image_urls ?? [])
+    images: filterDisplayableProductImages(r.image_urls ?? [])
       .map((u) => (/^(https?:\/\/|\/)/.test(u) ? u : map.get(u)))
       .filter((u): u is string => !!u),
   }));
@@ -81,7 +82,8 @@ export const listProducts = createServerFn({ method: "GET" })
       if (data.featuredOnly) q = q.eq("is_featured", true);
       const { data: rows, error } = await q;
       if (error) throw error;
-      return { products: await resolveImages(rows ?? []) };
+      const visibleRows = (rows ?? []).filter((row) => hasDisplayableProductImage(row.image_urls ?? []));
+      return { products: await resolveImages(visibleRows) };
     } catch (e) {
       console.error("listProducts failed", e);
       return { products: [] as PublicProduct[] };
@@ -98,7 +100,7 @@ export const getProduct = createServerFn({ method: "GET" })
         .eq("is_active", true)
         .eq("slug", data.slug)
         .maybeSingle();
-      if (!row) return { product: null };
+      if (!row || !hasDisplayableProductImage(row.image_urls ?? [])) return { product: null };
       const [p] = await resolveImages([row]);
       return { product: p };
     } catch (e) {

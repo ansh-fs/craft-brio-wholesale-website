@@ -31,3 +31,4 @@ use the editor.
 
 - Keep the homepage photographic opening in `HomeHero` and its responsive overlays in the global theme; this isolates presentation changes from catalogue and enquiry logic.
 - Use `PageIntro` for inner-page photographic openings and global theme overlays; this keeps public-page presentation consistent without changing catalogue or enquiry behavior.
+- Keep product-photo quality exclusions centralized and apply them to both public lists and detail lookups, so weak images cannot return through direct product links.

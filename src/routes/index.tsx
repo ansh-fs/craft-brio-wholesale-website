@@ -3,7 +3,7 @@ import { listProducts } from "@/lib/products.functions";
 import { SITE, sameAs, seo, slugify } from "@/lib/site";
 import { Section } from "@/components/site/Common";
 import { ShowcaseCard } from "@/components/site/Showcase";
-import { ALL_SHOWCASE, COLLECTIONS, FINISH_SWATCHES, SHOWCASE } from "@/lib/showcase";
+import { COLLECTIONS, FINISH_SWATCHES, SHOWCASE } from "@/lib/showcase";
 import { ArrowRight, Factory, Layers, PackageCheck, Ruler } from "lucide-react";
 import { ProductCard } from "@/components/site/ProductCard";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -67,6 +67,8 @@ const STRENGTHS = [
   { icon: Ruler, t: "Samples first", d: "Approve a sample before bulk production." },
   { icon: PackageCheck, t: "Trade only", d: "Wholesale, retail and export buyers." },
 ];
+
+const HOME_SHOWCASE = [SHOWCASE.basketLid, SHOWCASE.organizer, SHOWCASE.lamp, SHOWCASE.vase];
 
 function Home() {
   const { products } = Route.useLoaderData();
@@ -137,15 +139,14 @@ function Home() {
       {/* Product gallery */}
       <Section warm labelledBy="featured">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold">From the workshop</p>
-        <h2 id="featured" className="mt-2 text-3xl md:text-4xl">Pieces buyers ask about</h2>
-        <p className="mt-3 max-w-xl text-muted-foreground">Tap any piece to request a bulk quote for it.</p>
-        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
-          {(featured.length ? [] : ALL_SHOWCASE).map((item) => (
-            <li key={item.name}><ShowcaseCard item={item} /></li>
-          ))}
-          {featured.map((p) => (
-            <li key={p.id}><ProductCard p={p} /></li>
-          ))}
+            <h2 id="featured" className="mt-2 text-3xl md:text-4xl">Selected pieces for bulk buyers</h2>
+        <p className="mt-3 max-w-xl text-muted-foreground">Explore a few of our designs, then ask about the piece that fits your range.</p>
+        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
+          {featured.length ? (
+            featured.map((p) => <li key={p.id}><ProductCard p={p} /></li>)
+          ) : (
+            HOME_SHOWCASE.map((item) => <li key={item.name}><ShowcaseCard item={item} /></li>)
+          )}
         </ul>
       </Section>
 
@@ -198,6 +199,7 @@ function Home() {
             <p className="mt-4 text-muted-foreground">
               Tell us the pieces, finishes and quantities. You can also reach us on WhatsApp at{" "}
               <a className="text-brand underline" href={SITE.whatsappUrl}>{SITE.phoneDisplay}</a>.
+              {" "}Prefer email? <a className="text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
             </p>
             <div className="mt-8 grid grid-cols-3 gap-3">
               {[SHOWCASE.vase, SHOWCASE.mirrorTray, SHOWCASE.fruitTier].map((it) => (

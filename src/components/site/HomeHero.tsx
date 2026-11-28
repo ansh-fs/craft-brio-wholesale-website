@@ -2,8 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SHOWCASE } from "@/lib/showcase";
+import { productEnquiryLinks } from "@/lib/site";
 
 export function HomeHero() {
+  const whatsappHref = productEnquiryLinks("the Craft Brio wholesale range").whatsapp;
   return (
     <section className="home-hero relative isolate overflow-hidden bg-hero-base text-brand-foreground" aria-labelledby="hero-title">
       <img
@@ -32,6 +34,9 @@ export function HomeHero() {
             </Button>
             <Button asChild variant="outline" size="lg" className="h-12 border-brand-foreground/40 bg-transparent px-6 text-brand-foreground shadow-none hover:bg-brand-foreground/10 hover:text-brand-foreground">
               <Link to="/products">Explore collection</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-12 border-brand-foreground/40 bg-transparent px-6 text-brand-foreground shadow-none hover:bg-brand-foreground/10 hover:text-brand-foreground">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
             </Button>
           </div>
           <p className="mt-8 text-xs text-brand-foreground/65">Craft Brio is a brand of KB Handicraft</p>

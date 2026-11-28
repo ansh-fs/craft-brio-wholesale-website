@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { listProducts } from "@/lib/products.functions";
 import { breadcrumbJsonLd, seo, slugify } from "@/lib/site";
-import { Breadcrumbs, Section } from "@/components/site/Common";
+import { Section } from "@/components/site/Common";
 import { ShowcaseCard } from "@/components/site/Showcase";
 import { ALL_SHOWCASE } from "@/lib/showcase";
 import { ProductCard } from "@/components/site/ProductCard";
+import { PageIntro } from "@/components/site/PageIntro";
+import { SHOWCASE } from "@/lib/showcase";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/products/")({
   loader: () => listProducts({ data: {} }),
@@ -24,10 +27,28 @@ function ProductsPage() {
   const { products } = Route.useLoaderData();
   const categories = Array.from(new Set(products.map((p) => p.category))).sort();
   return (
-    <Section>
-      <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Products" }]} />
-      <h1 className="mt-4 text-4xl">Products</h1>
-      <div className="mt-10 grid gap-10 md:grid-cols-[220px_1fr]">
+    <>
+      <PageIntro
+        title="Products for wholesale buyers"
+        eyebrow="Craft Brio catalogue"
+        description="Browse home décor and kitchen pieces for your range. Contact us directly about any product or request a wholesale quote."
+        image={SHOWCASE.organizer.img}
+        imageAlt={SHOWCASE.organizer.name}
+        items={[{ name: "Home", to: "/" }, { name: "Products" }]}
+      >
+        <Button asChild variant="quote" size="lg">
+          <Link to="/contact" hash="enquiry">Request a Quote</Link>
+        </Button>
+      </PageIntro>
+      <Section>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="section-eyebrow text-gold">Browse the collection</p>
+            <h2 className="mt-2 text-3xl md:text-4xl">Available products</h2>
+          </div>
+          <p className="max-w-lg text-sm text-muted-foreground">Use WhatsApp or email on any product to send an enquiry with its name included.</p>
+        </div>
+        <div className="grid gap-10 md:grid-cols-[220px_1fr]">
         <aside aria-label="Categories">
           <h2 className="text-lg">Categories</h2>
           {categories.length ? (
@@ -62,7 +83,8 @@ function ProductsPage() {
             </>
           )}
         </div>
-      </div>
-    </Section>
+        </div>
+      </Section>
+    </>
   );
 }

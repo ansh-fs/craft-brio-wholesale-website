@@ -1,18 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { getProduct } from "@/lib/products.functions";
 import { breadcrumbJsonLd, seo, SITE, slugify } from "@/lib/site";
-import { Breadcrumbs, ComingSoon, QuoteCta, Section } from "@/components/site/Common";
+import { Breadcrumbs, ProductContactActions, QuoteCta, Section } from "@/components/site/Common";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => getProduct({ data: { slug: params.slug } }),
   head: ({ params, loaderData }) => {
     const p = loaderData?.product;
     const path = `/products/${params.slug}`;
+    const requestedName = params.slug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
     if (!p) {
       return seo({
-        title: "Craft Brio | Product",
-        description: "Craft Brio product details. Catalogue coming soon.",
+        title: `Craft Brio ${requestedName}`.slice(0, 60),
+        description: `Craft Brio ${requestedName.toLowerCase()} is not currently listed. Contact us to ask about this piece.`.slice(0, 155),
         path,
         noindex: true,
       });
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/products/$slug")({
     const title = (p.seo_title || `Craft Brio ${p.name}`).slice(0, 60);
     const description = (p.seo_description || `Craft Brio ${p.name} — wholesale ${p.category.toLowerCase()} from Moradabad. Request a quote.`).slice(0, 155);
     return {
-      ...seo({ title, description, path, type: "product", image: p.images[0] ?? null }),
+      ...seo({ title, description, path, type: "product", image: p.images.find((src) => src.startsWith("https://")) ?? null }),
       scripts: [
         breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -53,11 +54,16 @@ function ProductPage() {
   const [active, setActive] = useState(0);
 
   if (!p) {
+    const requestedName = windowSafeTitle(Route.useParams().slug);
     return (
       <Section>
-        <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Products", to: "/products" }, { name: "Product" }]} />
-        <h1 className="mt-4 text-4xl">Product</h1>
-        <div className="mt-10"><ComingSoon /></div>
+        <Breadcrumbs items={[{ name: "Home", to: "/" }, { name: "Products", to: "/products" }, { name: requestedName }]} />
+        <div className="mx-auto max-w-2xl py-10 text-center">
+          <h1 className="mt-4 text-4xl">{requestedName}</h1>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">This item is not currently shown in the catalogue. Contact us to ask about it or browse the available products.</p>
+          <div className="mx-auto mt-8 max-w-lg"><ProductContactActions product={requestedName} /></div>
+          <Link to="/products" className="mt-6 inline-block text-sm font-medium text-brand underline">Browse available products</Link>
+        </div>
       </Section>
     );
   }
@@ -82,9 +88,9 @@ function ProductPage() {
       />
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <div>
-          <div className="aspect-square overflow-hidden rounded-md bg-surface-warm">
+          <div className="aspect-[4/5] overflow-hidden rounded-md bg-surface-warm">
             {p.images[active] && (
-              <img src={p.images[active]} alt={p.name} width={900} height={900} className="h-full w-full object-cover" />
+              <img src={p.images[active]} alt={p.name} width={900} height={1200} loading="eager" fetchPriority="high" className="h-full w-full object-contain p-2" />
             )}
           </div>
           {p.images.length > 1 && (
@@ -116,9 +122,18 @@ function ProductPage() {
             </dl>
           )}
           {p.description && <p className="mt-6 whitespace-pre-line leading-relaxed">{p.description}</p>}
-          <div className="mt-8"><QuoteCta product={p.name} /></div>
+          <div className="mt-8">
+            <h2 className="mb-4 text-xl">Enquire about this product</h2>
+            <ProductContactActions product={p.name} />
+            <div className="mt-5"><QuoteCta product={p.name} /></div>
+            <p className="mt-4 text-sm text-muted-foreground">Prefer a call? <a href={`tel:${SITE.phoneE164}`} className="text-brand underline">{SITE.phoneDisplay}</a></p>
+          </div>
         </div>
       </div>
     </Section>
   );
+}
+
+function windowSafeTitle(slug: string) {
+  return slug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 }

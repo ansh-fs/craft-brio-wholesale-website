@@ -3,6 +3,7 @@ import {
   Phone,
   MapPin,
   MessageCircle,
+  Mail,
   Instagram,
   Facebook,
   Linkedin,
@@ -132,6 +133,16 @@ export function SiteFooter() {
               >
                 <Phone size={15} className="shrink-0 text-gold" />
                 {SITE.phoneDisplay}
+              </a>
+            </p>
+            <p className="mt-3">
+              <a
+                href={`mailto:${SITE.email}`}
+                className="flex items-center gap-2 text-brand-foreground/85 transition-colors hover:text-gold"
+                itemProp="email"
+              >
+                <Mail size={15} className="shrink-0 text-gold" />
+                {SITE.email}
               </a>
             </p>
             <p className="mt-3">

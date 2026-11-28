@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { checkEnquiry } from "@/lib/enquiry";
 import { mapSheetRow, matchImages } from "@/lib/import-match";
+import { filterDisplayableProductImages } from "@/lib/product-quality";
+import { productEnquiryLinks } from "@/lib/site";
 
 const base = { name: "A", email: "a@b.com" };
 
@@ -35,5 +37,26 @@ describe("catalogue import", () => {
       "wire-basket-2.png",
       "wire-basket.jpg",
     ]);
+  });
+});
+
+describe("product buyer contacts", () => {
+  it("prefills WhatsApp and email with the chosen product", () => {
+    const links = productEnquiryLinks("Fluted Aluminium Vase");
+    const whatsapp = new URL(links.whatsapp);
+    expect(whatsapp.hostname).toBe("wa.me");
+    expect(whatsapp.pathname).toBe("/917017889947");
+    expect(whatsapp.searchParams.get("text")).toContain("Fluted Aluminium Vase");
+    expect(links.email.startsWith("mailto:crftbrio@gmail.com?")).toBe(true);
+    expect(decodeURIComponent(links.email)).toContain("Fluted Aluminium Vase");
+  });
+});
+
+describe("public product images", () => {
+  it("hides weak originals and keeps the sharp product photo", () => {
+    const weak = "/__l5e/assets-v1/39303746-b94d-40f2-9001-d288a1054e8a/compact-metal-wire-kitchen-basket-43-0.jpg";
+    const sharp = "/__l5e/assets-v1/f7efd7d3-2ab7-4fed-9189-4dcfa6269e5a/2-tier-wire-fruit-basket-with-wooden-lid-30-0.jpg";
+    expect(filterDisplayableProductImages([weak])).toEqual([]);
+    expect(filterDisplayableProductImages([sharp])).toEqual([sharp]);
   });
 });

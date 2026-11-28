@@ -7,6 +7,7 @@ export const SITE = {
   url: "https://craft-brio.com",
   phoneDisplay: "+91 70178 89947",
   phoneE164: "+917017889947",
+  email: "crftbrio@gmail.com",
   whatsappUrl: "https://wa.me/917017889947",
   address: {
     street: "Linepar, Surya Nagar, near Prathama Bank",
@@ -37,6 +38,14 @@ export const SITE = {
 export const sameAs = [SITE.social.instagram, SITE.social.facebook, SITE.social.amazon].filter(
   (u): u is string => !!u,
 );
+
+export function productEnquiryLinks(product: string) {
+  const message = `Hello Craft Brio, I would like to enquire about ${product} for a bulk order. Please share wholesale pricing and details.`;
+  return {
+    whatsapp: `${SITE.whatsappUrl}?text=${encodeURIComponent(message)}`,
+    email: `mailto:${SITE.email}?subject=${encodeURIComponent(`Wholesale enquiry: ${product}`)}&body=${encodeURIComponent(message)}`,
+  };
+}
 
 type SeoInput = {
   title: string;

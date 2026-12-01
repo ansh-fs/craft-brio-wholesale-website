@@ -29,6 +29,7 @@ export type Database = {
           source_page: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           country?: string | null
@@ -65,6 +66,7 @@ export type Database = {
           id: number
           key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -96,6 +98,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -140,6 +143,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

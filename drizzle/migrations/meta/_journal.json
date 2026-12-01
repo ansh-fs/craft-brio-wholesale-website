@@ -8,6 +8,13 @@
       "when": 1793899613994,
       "tag": "0000_craft_brio_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796142982878,
+      "tag": "0001_limit_public_product_image_reads",
+      "breakpoints": true
     }
   ]
 }

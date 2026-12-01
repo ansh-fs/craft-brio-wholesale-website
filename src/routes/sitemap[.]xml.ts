@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { SITE, slugify } from "@/lib/site";
+import { filterProductsWithDisplayableImages } from "@/lib/product-quality";
 
 const STATIC = ["/", "/bulk-export", "/about", "/contact"];
 
@@ -23,14 +24,19 @@ export const Route = createFileRoute("/sitemap.xml")({
               },
             },
           });
-          const { data, error } = await sb.from("products").select("slug, category").eq("is_active", true).limit(1000);
+          const { data, error } = await sb
+            .from("products")
+            .select("slug, category, image_urls")
+            .eq("is_active", true)
+            .limit(1000);
           if (error) throw error;
+          const visibleProducts = filterProductsWithDisplayableImages(data ?? []);
           // Product routes are only listed once the catalogue has items (they are noindex while empty).
-          if (data && data.length) {
+          if (visibleProducts.length) {
             urls.push("/products");
-            const cats = new Set(data.map((p) => slugify(p.category)));
+            const cats = new Set(visibleProducts.map((p) => slugify(p.category)));
             cats.forEach((c) => urls.push(`/products/category/${c}`));
-            data.forEach((p) => urls.push(`/products/${p.slug}`));
+            visibleProducts.forEach((p) => urls.push(`/products/${p.slug}`));
           }
         } catch (e) {
           console.error("sitemap products failed", e);

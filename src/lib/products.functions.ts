@@ -2,7 +2,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
-import { filterDisplayableProductImages, hasDisplayableProductImage } from "@/lib/product-quality";
+import {
+  filterDisplayableProductImages,
+  filterProductsWithDisplayableImages,
+  hasDisplayableProductImage,
+} from "@/lib/product-quality";
 
 export type PublicProduct = {
   id: string;
@@ -82,7 +86,7 @@ export const listProducts = createServerFn({ method: "GET" })
       if (data.featuredOnly) q = q.eq("is_featured", true);
       const { data: rows, error } = await q;
       if (error) throw error;
-      const visibleRows = (rows ?? []).filter((row) => hasDisplayableProductImage(row.image_urls ?? []));
+      const visibleRows = filterProductsWithDisplayableImages(rows ?? []);
       return { products: await resolveImages(visibleRows) };
     } catch (e) {
       console.error("listProducts failed", e);

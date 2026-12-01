@@ -14,3 +14,7 @@ export function filterDisplayableProductImages(images: string[]) {
 export function hasDisplayableProductImage(images: string[]) {
   return filterDisplayableProductImages(images).length > 0;
 }
+
+export function filterProductsWithDisplayableImages<T extends { image_urls?: string[] | null }>(products: T[]) {
+  return products.filter((product) => hasDisplayableProductImage(product.image_urls ?? []));
+}

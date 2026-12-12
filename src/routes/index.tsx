@@ -68,7 +68,12 @@ const STRENGTHS = [
   { icon: PackageCheck, t: "Trade only", d: "Wholesale, retail and export buyers." },
 ];
 
-const HOME_SHOWCASE = [SHOWCASE.basketLid, SHOWCASE.organizer, SHOWCASE.lamp, SHOWCASE.vase];
+const HOME_SHOWCASE = [
+  SHOWCASE.angularCoffeeTable,
+  SHOWCASE.turnedPedestalRoom,
+  SHOWCASE.nestedSideTables,
+  SHOWCASE.loopBaseSideTable,
+];
 
 function Home() {
   const { products } = Route.useLoaderData();

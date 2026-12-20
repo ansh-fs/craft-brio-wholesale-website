@@ -2,8 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { resolveProductImages } from "@/lib/products.server";
 import {
-  filterDisplayableProductImages,
   filterProductsWithDisplayableImages,
   hasDisplayableProductImage,
 } from "@/lib/product-quality";
@@ -43,36 +43,6 @@ function publicClient() {
 
 type Row = Database["public"]["Tables"]["products"]["Row"];
 
-// image_urls stores storage paths (bucket is private) or absolute URLs.
-async function resolveImages(rows: Row[]): Promise<PublicProduct[]> {
-  const sb = publicClient();
-  const paths = Array.from(
-    new Set(rows.flatMap((r) => r.image_urls ?? []).filter((u) => !/^(https?:\/\/|\/)/.test(u))),
-  );
-  const map = new Map<string, string>();
-  if (paths.length) {
-    const { data } = await sb.storage.from("product-images").createSignedUrls(paths, 60 * 60 * 24 * 7);
-    data?.forEach((d) => d.path && d.signedUrl && map.set(d.path, d.signedUrl));
-  }
-  return rows.map((r) => ({
-    id: r.id,
-    name: r.name,
-    category: r.category,
-    slug: r.slug,
-    material: r.material,
-    finish: r.finish,
-    size: r.size,
-    moq: r.moq,
-    description: r.description,
-    seo_title: r.seo_title,
-    seo_description: r.seo_description,
-    is_featured: r.is_featured,
-    images: filterDisplayableProductImages(r.image_urls ?? [])
-      .map((u) => (/^(https?:\/\/|\/)/.test(u) ? u : map.get(u)))
-      .filter((u): u is string => !!u),
-  }));
-}
-
 export const listProducts = createServerFn({ method: "GET" })
   .inputValidator((d: { featuredOnly?: boolean } | undefined) => d ?? {})
   .handler(async ({ data }) => {
@@ -87,7 +57,7 @@ export const listProducts = createServerFn({ method: "GET" })
       const { data: rows, error } = await q;
       if (error) throw error;
       const visibleRows = filterProductsWithDisplayableImages(rows ?? []);
-      return { products: await resolveImages(visibleRows) };
+      return { products: await resolveProductImages(visibleRows) };
     } catch (e) {
       console.error("listProducts failed", e);
       return { products: [] as PublicProduct[] };
@@ -105,7 +75,7 @@ export const getProduct = createServerFn({ method: "GET" })
         .eq("slug", data.slug)
         .maybeSingle();
       if (!row || !hasDisplayableProductImage(row.image_urls ?? [])) return { product: null };
-      const [p] = await resolveImages([row]);
+      const [p] = await resolveProductImages([row]);
       return { product: p };
     } catch (e) {
       console.error("getProduct failed", e);
